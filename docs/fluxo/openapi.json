@@ -1,0 +1,87 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "version": "1.0.0",
+    "title": "Cálculo de médias",
+    "description": "Envie 5, 7 e 9 para obter média 7. Repita a operação com uma lista vazia para conferir a resposta 400."
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:5000",
+      "description": "Execução local"
+    }
+  ],
+  "paths": {
+    "/calculator_4": {
+      "post": {
+        "tags": [
+          "Fluxo local"
+        ],
+        "summary": "Calcular a média",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "average": {
+                      "type": "integer"
+                    }
+                  }
+                },
+                "example": {
+                  "average": 7
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "error": "Expected finite numbers"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "numbers": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              },
+              "example": {
+                "numbers": [
+                  5,
+                  7,
+                  9
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
